@@ -1,0 +1,87 @@
+﻿using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace OceanEscape
+{
+    public sealed class MainMenuController : MonoBehaviour
+    {
+        private const string VolumeKey = "OceanEscape.MasterVolume";
+        private const string MuteKey = "OceanEscape.Muted";
+
+        [SerializeField] private GameObject home;
+        [SerializeField] private GameObject levels;
+        [SerializeField] private GameObject settings;
+        [SerializeField] private Selectable playButton;
+        [SerializeField] private Selectable levelsButton;
+        [SerializeField] private Selectable settingsButton;
+        [SerializeField] private Selectable firstLevel;
+        [SerializeField] private Slider masterVolume;
+        [SerializeField] private Toggle mute;
+        [SerializeField] private Text volumeLabel;
+
+        private void Start()
+        {
+            AudioListener.volume = PlayerPrefs.GetInt(MuteKey) == 1 ? 0f : PlayerPrefs.GetFloat(VolumeKey, 1f);
+            if (masterVolume == null)
+                return;
+
+            masterVolume.SetValueWithoutNotify(PlayerPrefs.GetFloat(VolumeKey, 1f));
+            mute.SetIsOnWithoutNotify(PlayerPrefs.GetInt(MuteKey) == 1);
+            ApplyVolume();
+            Select(playButton);
+        }
+
+        public void Play() => SceneManager.LoadScene("Game");
+        public void ReturnToMenu() => SceneManager.LoadScene("MainMenu");
+
+        public void ShowLevels() => Show(levels, firstLevel);
+        public void ShowSettings() => Show(settings, masterVolume);
+        public void BackFromLevels() => Show(home, levelsButton);
+        public void BackFromSettings() => Show(home, settingsButton);
+
+        public void ChangeVolume(float value)
+        {
+            PlayerPrefs.SetFloat(VolumeKey, value);
+            ApplyVolume();
+            PlayerPrefs.Save();
+        }
+
+        public void ChangeMute(bool value)
+        {
+            PlayerPrefs.SetInt(MuteKey, value ? 1 : 0);
+            ApplyVolume();
+            PlayerPrefs.Save();
+        }
+
+        public void Quit()
+        {
+#if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+#else
+            Application.Quit();
+#endif
+        }
+
+        private void ApplyVolume()
+        {
+            AudioListener.volume = mute.isOn ? 0f : masterVolume.value;
+            volumeLabel.text = Mathf.RoundToInt(masterVolume.value * 100f) + "%";
+        }
+
+        private void Show(GameObject panel, Selectable selection)
+        {
+            home.SetActive(panel == home);
+            levels.SetActive(panel == levels);
+            settings.SetActive(panel == settings);
+            Select(selection);
+        }
+
+        private static void Select(Selectable selection)
+        {
+            if (EventSystem.current != null)
+                EventSystem.current.SetSelectedGameObject(selection.gameObject);
+        }
+    }
+}
