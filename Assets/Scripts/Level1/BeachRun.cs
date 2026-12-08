@@ -8,6 +8,8 @@ namespace OceanEscape
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class BeachRun : MonoBehaviour
     {
+        private const float MaxRunSpeed = 6.6f;
+
         [SerializeField] private Camera followCamera;
         [SerializeField] private SpriteRenderer beach;
         [SerializeField] private SpriteRenderer runner;
@@ -15,6 +17,7 @@ namespace OceanEscape
         [SerializeField] private Sprite[] runFrames;
         [SerializeField] private Sprite[] crabFrames;
         [SerializeField] private Transform chaseStart;
+        [SerializeField, Min(0f)] private float baseCrabAcceleration = 48f;
         [SerializeField] private Transform finish;
         [SerializeField] private Text shellCount;
         [SerializeField] private Text instruction;
@@ -33,6 +36,9 @@ namespace OceanEscape
         private float coyoteTime;
         private float runAnimation;
         private float chaseAnimation;
+        private float crabSpeed;
+        private float crabSpeedLimit;
+        private float crabAcceleration;
         private int shells;
         private bool grounded;
         private bool chasing;
@@ -41,6 +47,13 @@ namespace OceanEscape
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
+            var settings = DifficultyManager.Instance.Current;
+            crabSpeedLimit = MaxRunSpeed * settings.CrabSpeedMultiplier;
+            crabAcceleration = baseCrabAcceleration * settings.CrabAccelerationMultiplier;
+            Vector3 crabSpawn = crab.transform.position;
+            crabSpawn.x = body.position.x + (crabSpawn.x - body.position.x) * settings.InitialChaseDistanceMultiplier;
+            crab.transform.position = crabSpawn;
+
             terrainFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
             terrainFilter.useTriggers = false;
             beachScale = beach.transform.localScale;
@@ -107,7 +120,7 @@ namespace OceanEscape
             grounded = HasFloorContact();
             coyoteTime = grounded ? 0.10f : Mathf.Max(0f, coyoteTime - Time.fixedDeltaTime);
             Vector2 velocity = body.linearVelocity;
-            velocity.x = move * 6.6f;
+            velocity.x = move * MaxRunSpeed;
             if (jumpBuffer > 0f && coyoteTime > 0f)
             {
                 velocity.y = 8.8f;
@@ -138,7 +151,8 @@ namespace OceanEscape
         {
             chasing = true;
             Vector3 position = crab.transform.position;
-            position.x = Mathf.MoveTowards(position.x, body.position.x, 4.65f * Time.fixedDeltaTime);
+            crabSpeed = Mathf.MoveTowards(crabSpeed, crabSpeedLimit, crabAcceleration * Time.fixedDeltaTime);
+            position.x = Mathf.MoveTowards(position.x, body.position.x, crabSpeed * Time.fixedDeltaTime);
             int hits = Physics2D.Raycast(new Vector2(position.x, 4f), Vector2.down, terrainFilter, terrainHits, 5f);
             if (hits > 0)
                 position.y = Mathf.MoveTowards(position.y, terrainHits[0].point.y + 0.48f, 4f * Time.fixedDeltaTime);
