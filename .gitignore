@@ -112,3 +112,13 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+/Assets/Audio/Music/Level/*
+!/Assets/Audio/Music/Level/*.meta
+/Assets/Audio/Music/CrabChase/*
+!/Assets/Audio/Music/CrabChase/*.meta
+/Assets/Audio/Music/Menu/*
+!/Assets/Audio/Music/Menu/Beach Party.mp3
+!/Assets/Audio/Music/Menu/*.meta
+/Assets/Audio/Music/Boss/*
+!/Assets/Audio/Music/Boss/Boss Battle Music.wav
+!/Assets/Audio/Music/Boss/*.meta
