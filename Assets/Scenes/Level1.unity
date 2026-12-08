@@ -34594,6 +34594,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b138f547fe4a87a4cae9a8f50eba9ea1, type: 3}
   - {fileID: 21300000, guid: e972d04eeddc03c4b94f4625d5831b29, type: 3}
   chaseStart: {fileID: 2099300714}
+  baseCrabAcceleration: 48
   finish: {fileID: 2011088406}
   shellCount: {fileID: 786764075}
   instruction: {fileID: 1424988951}

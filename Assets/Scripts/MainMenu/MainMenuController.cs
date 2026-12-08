@@ -13,6 +13,7 @@ namespace OceanEscape
         [SerializeField] private GameObject home;
         [SerializeField] private GameObject levels;
         [SerializeField] private GameObject settings;
+        [SerializeField] private DifficultyMenu difficulty;
         [SerializeField] private Selectable playButton;
         [SerializeField] private Selectable levelsButton;
         [SerializeField] private Selectable settingsButton;
@@ -20,6 +21,8 @@ namespace OceanEscape
         [SerializeField] private Slider masterVolume;
         [SerializeField] private Toggle mute;
         [SerializeField] private Text volumeLabel;
+        private string nextScene;
+        private bool openedFromLevels;
 
         private void Start()
         {
@@ -33,7 +36,25 @@ namespace OceanEscape
             Select(playButton);
         }
 
-        public void Play() => SceneManager.LoadScene("Level1");
+        public void Play() => OpenDifficulty("Level1");
+
+        public void OpenDifficulty(string sceneName)
+        {
+            nextScene = sceneName;
+            openedFromLevels = levels.activeSelf;
+            Show(difficulty.gameObject, null);
+            Select(difficulty.Refresh());
+        }
+
+        public void BackFromDifficulty()
+        {
+            if (openedFromLevels)
+                ShowLevels();
+            else
+                Show(home, playButton);
+        }
+
+        public void StartGame() => SceneManager.LoadScene(nextScene);
         public void ReturnToMenu() => SceneManager.LoadScene("MainMenu");
 
         public void ShowLevels() => Show(levels, firstLevel);
@@ -75,12 +96,13 @@ namespace OceanEscape
             home.SetActive(panel == home);
             levels.SetActive(panel == levels);
             settings.SetActive(panel == settings);
+            difficulty.gameObject.SetActive(panel == difficulty.gameObject);
             Select(selection);
         }
 
         private static void Select(Selectable selection)
         {
-            if (EventSystem.current != null)
+            if (EventSystem.current != null && selection != null)
                 EventSystem.current.SetSelectedGameObject(selection.gameObject);
         }
     }
