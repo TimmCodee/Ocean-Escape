@@ -33,7 +33,7 @@ namespace OceanEscape
             Select(playButton);
         }
 
-        public void Play() => SceneManager.LoadScene("Game");
+        public void Play() => SceneManager.LoadScene("Level1");
         public void ReturnToMenu() => SceneManager.LoadScene("MainMenu");
 
         public void ShowLevels() => Show(levels, firstLevel);
