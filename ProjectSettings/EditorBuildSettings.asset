@@ -17,6 +17,12 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level1.unity
     guid: 2fc26c7af9ef5e140a5150d97f538b21
+  - enabled: 1
+    path: Assets/Scenes/ShellShop.unity
+    guid: b786491e934c09544bdb1512bc0596e6
+  - enabled: 1
+    path: Assets/Scenes/BossArena.unity
+    guid: b2c12016a90cb5341bfa2ab66f365183
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

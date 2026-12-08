@@ -26,7 +26,7 @@ namespace OceanEscape
 
         private void Start()
         {
-            AudioListener.volume = PlayerPrefs.GetInt(MuteKey) == 1 ? 0f : PlayerPrefs.GetFloat(VolumeKey, 1f);
+            ApplySavedAudioSettings();
             if (masterVolume == null)
                 return;
 
@@ -89,6 +89,13 @@ namespace OceanEscape
         {
             AudioListener.volume = mute.isOn ? 0f : masterVolume.value;
             volumeLabel.text = Mathf.RoundToInt(masterVolume.value * 100f) + "%";
+        }
+
+        internal static void ApplySavedAudioSettings()
+        {
+            AudioListener.volume = PlayerPrefs.GetInt(MuteKey) == 1
+                ? 0f
+                : Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey, 1f));
         }
 
         private void Show(GameObject panel, Selectable selection)
