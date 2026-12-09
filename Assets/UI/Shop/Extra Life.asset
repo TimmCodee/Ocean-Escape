@@ -15,9 +15,14 @@ MonoBehaviour:
   displayName: Extra Life
   kind: 5
   icon: {fileID: 21300000, guid: 552aca40a5f5dcb48a3c352f2da3ccbd, type: 3}
-  weaponGrip: {x: 0.25, y: 0.25}
-  heldSize: 0.95
   price: 20
   points: 1
   multiplierBonus: 0
   durationSeconds: 0
+  baseAttackDamage: 30
+  attackRange: 1.35
+  attackCooldown: 0.38
+  weaponGrip: {x: 0.28, y: 0.3}
+  heldSize: 0.75
+  damageAbsorption: 0
+  consumableShield: 1

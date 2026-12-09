@@ -14,12 +14,21 @@ namespace OceanEscape
         [SerializeField, Min(0f)] private float crabAccelerationMultiplier = 1f;
         [SerializeField, Min(0f)] private float initialChaseDistanceMultiplier = 1f;
 
-        [Header("Future Combat")]
+        [Header("Boss Combat")]
         [SerializeField, Min(1)] private int playerLives = 3;
         [SerializeField, Min(0f)] private float bossHealthMultiplier = 1f;
         [SerializeField, Min(0f)] private float enemyDamageMultiplier = 1f;
         [SerializeField, Min(0f)] private float enemyAttackFrequencyMultiplier = 1f;
         [SerializeField, Range(0, 100)] private int requiredShellPercentage = 60;
+
+        [Header("Boss Timing and Movement")]
+        [SerializeField, Min(0.1f)] private float bossPreparationMultiplier = 1f;
+        [SerializeField, Min(0.1f)] private float bossMovementMultiplier = 1f;
+        [SerializeField, Min(0.1f)] private float bossRecoveryMultiplier = 1f;
+
+        public float BossPreparationMultiplier => bossPreparationMultiplier;
+        public float BossMovementMultiplier => bossMovementMultiplier;
+        public float BossRecoveryMultiplier => bossRecoveryMultiplier;
 
         public DifficultyLevel Level => level;
         public string Description => description;

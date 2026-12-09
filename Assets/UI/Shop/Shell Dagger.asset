@@ -15,9 +15,14 @@ MonoBehaviour:
   displayName: Shell Dagger
   kind: 0
   icon: {fileID: 21300000, guid: 6a2b0e409abf3d547aa1067e6eb8ec4a, type: 3}
-  weaponGrip: {x: 0.28, y: 0.3}
-  heldSize: 0.57
   price: 10
   points: 2
   multiplierBonus: 0
   durationSeconds: 0
+  baseAttackDamage: 31
+  attackRange: 1.48
+  attackCooldown: 0.36
+  weaponGrip: {x: 0.28, y: 0.3}
+  heldSize: 0.65
+  damageAbsorption: 0
+  consumableShield: 1

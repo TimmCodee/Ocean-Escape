@@ -15,9 +15,14 @@ MonoBehaviour:
   displayName: Shell Armor
   kind: 1
   icon: {fileID: 21300000, guid: c1d3343494c1e3f4f9be2283f317b471, type: 3}
-  weaponGrip: {x: 0.25, y: 0.25}
-  heldSize: 0.95
   price: 15
   points: 2
   multiplierBonus: 0
   durationSeconds: 0
+  baseAttackDamage: 30
+  attackRange: 1.35
+  attackCooldown: 0.38
+  weaponGrip: {x: 0.28, y: 0.3}
+  heldSize: 0.75
+  damageAbsorption: 0
+  consumableShield: 1

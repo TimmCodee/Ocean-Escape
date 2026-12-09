@@ -1,4 +1,3 @@
-﻿using System;
 using UnityEngine;
 
 namespace OceanEscape
@@ -12,52 +11,52 @@ namespace OceanEscape
 
         public PlayerProgression Progress => PlayerProgression.Current;
         public int Defense => Progress.Defense;
-        public float DamageMultiplier => Time.time < damageUntil ? damageMultiplier : 1f;
-        public float SpeedMultiplier => Time.time < speedUntil ? speedMultiplier : 1f;
-        public event Action Changed;
+        public float DamageSeconds => Mathf.Max(0, damageUntil - Time.time);
+        public float SpeedSeconds => Mathf.Max(0, speedUntil - Time.time);
+        public float DamageMultiplier => DamageSeconds > 0 ? damageMultiplier : 1f;
+        public float SpeedMultiplier => SpeedSeconds > 0 ? speedMultiplier : 1f;
 
         public float AttackDamage(float baseDamage) => (baseDamage + Progress.AttackBonus) * DamageMultiplier;
+
+        public bool TryUseHealing(ShopItem item, ArenaHealth health)
+        {
+            if (!TryUseHealing(item, health.Current, health.Maximum, out int healedHealth))
+                return false;
+
+            health.Heal(healedHealth - health.Current);
+            return true;
+        }
 
         public bool TryUseHealing(ShopItem item, int currentHealth, int maxHealth, out int healedHealth)
         {
             healedHealth = currentHealth;
-            if (item == null || item.kind != ShopItemKind.Healing ||
+            if (item == null || item.kind != ShopItemKind.Healing || item.points <= 0 ||
                 currentHealth >= maxHealth || !Progress.TryConsume(item))
                 return false;
 
             healedHealth = Mathf.Min(maxHealth, currentHealth + item.points);
-            Changed?.Invoke();
             return true;
         }
 
         public bool TryActivateBoost(ShopItem item)
         {
-            if (item == null)
+            if (item == null || item.durationSeconds <= 0 || item.multiplierBonus <= 0)
                 return false;
-            bool isDamage = item.kind == ShopItemKind.DamageBoost;
-            if ((!isDamage && item.kind != ShopItemKind.SpeedBoost) || !Progress.TryConsume(item))
-                return false;
-
-            if (isDamage)
+            switch (item.kind)
             {
-                damageMultiplier = 1f + item.multiplierBonus;
-                damageUntil = Time.time + item.durationSeconds;
+                case ShopItemKind.DamageBoost when DamageSeconds <= 0 && Progress.TryConsume(item):
+                    damageMultiplier = 1f + item.multiplierBonus;
+                    damageUntil = Time.time + item.durationSeconds;
+                    return true;
+                case ShopItemKind.SpeedBoost when SpeedSeconds <= 0 && Progress.TryConsume(item):
+                    speedMultiplier = 1f + item.multiplierBonus;
+                    speedUntil = Time.time + item.durationSeconds;
+                    return true;
+                default:
+                    return false;
             }
-            else
-            {
-                speedMultiplier = 1f + item.multiplierBonus;
-                speedUntil = Time.time + item.durationSeconds;
-            }
-            Changed?.Invoke();
-            return true;
         }
 
-        public bool TrySpendExtraLife()
-        {
-            if (!Progress.TrySpendExtraLife())
-                return false;
-            Changed?.Invoke();
-            return true;
-        }
+        public bool TrySpendExtraLife() => Progress.TrySpendExtraLife();
     }
 }

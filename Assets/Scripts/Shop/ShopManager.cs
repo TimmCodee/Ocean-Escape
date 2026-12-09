@@ -51,6 +51,8 @@ namespace OceanEscape
                     SetFeedback(item.IsEquipment ? $"Bought and equipped {item.displayName}." : $"Bought {item.displayName}.", true);
                 else if (result == PurchaseResult.InventoryFull)
                     SetFeedback("Your hotbar is full.", false);
+                else if (result == PurchaseResult.AlreadyOwned)
+                    SetFeedback($"You already own {item.displayName}.", true);
                 else
                     SetFeedback($"Need {item.price - Progress.Shells} more shells for {item.displayName}.", false);
             }
@@ -70,13 +72,14 @@ namespace OceanEscape
             {
                 ShopItem item = card.item;
                 bool equipped = Progress.IsEquipped(item);
-                int count = Progress.Count(item);
+                int count = item.kind == ShopItemKind.ExtraLife ? Progress.ExtraLives : Progress.Count(item);
                 bool ownedEquipment = item.IsEquipment && count > 0;
                 card.status.text = equipped ? $"{item.price} shells"
                     : ownedEquipment ? $"Owned · {item.price} shells"
                     : count > 0 ? $"In pack: {count}" : "";
-                card.action.text = equipped ? "Equipped" : ownedEquipment ? "Equip" : $"Buy  ·  {item.price}";
-                card.button.interactable = !equipped;
+                bool ownedShield = item.kind == ShopItemKind.Shield && item.IsUnique && count > 0;
+                card.action.text = ownedShield ? "Owned" : equipped ? "Equipped" : ownedEquipment ? "Equip" : $"Buy  ·  {item.price}";
+                card.button.interactable = !equipped && !ownedShield;
             }
         }
     }

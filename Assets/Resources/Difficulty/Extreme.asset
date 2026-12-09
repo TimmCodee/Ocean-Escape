@@ -22,3 +22,6 @@ MonoBehaviour:
   enemyDamageMultiplier: 1.5
   enemyAttackFrequencyMultiplier: 1.5
   requiredShellPercentage: 90
+  bossPreparationMultiplier: 0.87
+  bossMovementMultiplier: 1.24
+  bossRecoveryMultiplier: 0.93
