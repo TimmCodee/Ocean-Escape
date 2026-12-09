@@ -14,6 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.ShopItem
   displayName: Coral Armor
   kind: 1
+  icon: {fileID: 21300000, guid: 236d568f671e20548bdbf66a747facc6, type: 3}
+  weaponGrip: {x: 0.25, y: 0.25}
+  heldSize: 0.95
   price: 30
   points: 5
   multiplierBonus: 0
