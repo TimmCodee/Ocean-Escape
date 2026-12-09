@@ -5151,6 +5151,7 @@ MonoBehaviour:
   boss: {fileID: 1539211126}
   loadout: {fileID: 303647257}
   effects: {fileID: 303647260}
+  arenaCamera: {fileID: 1836729929}
   playerHealth: 100
   baseBossHealth: 1000
   introductionSeconds: 2.4

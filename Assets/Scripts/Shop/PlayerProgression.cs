@@ -23,6 +23,8 @@ namespace OceanEscape
         public int ExtraLives { get; private set; }
         public bool ArenaCleared { get; private set; }
         public int SelectedSlot { get; private set; }
+        public int AttackBonus => Weapon != null ? Weapon.points : 0;
+        public ShopItem SelectedItem => ItemAt(SelectedSlot);
         public int Defense => Armor != null ? Armor.points : 0;
         public bool OwnsWeapon
         {
@@ -40,12 +42,14 @@ namespace OceanEscape
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         public static void BeginRun() => Current = new PlayerProgression();
 
-        public ShopItem ItemAt(int index) => slots[index];
+        public ShopItem ItemAt(int index) => index >= 0 && index < slots.Length ? slots[index] : null;
         public int Count(ShopItem item) => item != null && inventory.TryGetValue(item, out var count) ? count : 0;
         public void AddShells(int amount) => Shells += Mathf.Max(0, amount);
 
         public PurchaseResult TryPurchase(ShopItem item)
         {
+            if (item == null)
+                throw new ArgumentNullException(nameof(item));
             if (item.IsUnique && Count(item) > 0)
                 return PurchaseResult.AlreadyOwned;
             int price = Mathf.Max(0, item.price);
@@ -117,6 +121,15 @@ namespace OceanEscape
                 inventory[item] = count - 1;
             InventoryChanged?.Invoke();
             return true;
+        }
+
+        public bool TryBankExtraLife(ShopItem item)
+        {
+            if (item == null || item.kind != ShopItemKind.ExtraLife || item.points <= 0 || Count(item) == 0)
+                return false;
+
+            ExtraLives += item.points;
+            return TryConsume(item);
         }
 
         public bool TrySpendExtraLife()

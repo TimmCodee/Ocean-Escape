@@ -26,6 +26,9 @@ namespace OceanEscape
         [Min(0)] public int damageAbsorption;
         public bool consumableShield = true;
 
+        public float HeldSize => heldSize;
+        public Vector2 WeaponGrip => weaponGrip;
+
         public bool IsEquipment => kind == ShopItemKind.Weapon || kind == ShopItemKind.Armor;
         public bool IsUnique => IsEquipment || (kind == ShopItemKind.Shield && !consumableShield);
         public int WeaponDamage => baseAttackDamage + points;

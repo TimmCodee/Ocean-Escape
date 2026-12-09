@@ -12,6 +12,7 @@ namespace OceanEscape
         [SerializeField] private CrabBoss boss;
         [SerializeField] private ArenaLoadout loadout;
         [SerializeField] private ArenaEffects effects;
+        [SerializeField] private Camera arenaCamera;
         [SerializeField, Min(1)] private int playerHealth = 100;
         [SerializeField, Min(1)] private int baseBossHealth = 1000;
         [SerializeField, Min(0.1f)] private float introductionSeconds = 2.4f;
@@ -20,6 +21,7 @@ namespace OceanEscape
 
         private PlayerProgression snapshot;
         private float fightStarts;
+        private float initialCameraSize;
         public Phase State { get; private set; }
         public bool Active => State == Phase.Fighting;
         public float FinishedAt { get; private set; }
@@ -40,10 +42,15 @@ namespace OceanEscape
             player.Health.Initialize(playerHealth);
             boss.Initialize(Mathf.RoundToInt(baseBossHealth * Difficulty.BossHealthMultiplier));
             fightStarts = Time.time + introductionSeconds;
+            if (arenaCamera != null)
+                initialCameraSize = arenaCamera.orthographicSize;
         }
 
         private void Update()
         {
+            if (arenaCamera != null)
+                arenaCamera.orthographicSize = Mathf.Max(initialCameraSize, initialCameraSize * (16f / 9f) / arenaCamera.aspect);
+
             if (State == Phase.Introduction && Time.time >= fightStarts)
             {
                 State = Phase.Fighting;

@@ -39,7 +39,8 @@ namespace OceanEscape
 
         private void Update()
         {
-            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
+            if (Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
+                Gamepad.current?.selectButton.wasPressedThisFrame == true)
                 fight.ReturnToMenu();
 
             UpdateBars(false);

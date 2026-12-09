@@ -16,19 +16,31 @@ namespace OceanEscape
         public float DamageMultiplier => DamageSeconds > 0 ? damageMultiplier : 1f;
         public float SpeedMultiplier => SpeedSeconds > 0 ? speedMultiplier : 1f;
 
+        public float AttackDamage(float baseDamage) => (baseDamage + Progress.AttackBonus) * DamageMultiplier;
+
         public bool TryUseHealing(ShopItem item, ArenaHealth health)
         {
-            if (item.kind != ShopItemKind.Healing || item.points <= 0 ||
-                health.Current >= health.Maximum || !Progress.TryConsume(item))
+            if (!TryUseHealing(item, health.Current, health.Maximum, out int healedHealth))
                 return false;
 
-            health.Heal(item.points);
+            health.Heal(healedHealth - health.Current);
+            return true;
+        }
+
+        public bool TryUseHealing(ShopItem item, int currentHealth, int maxHealth, out int healedHealth)
+        {
+            healedHealth = currentHealth;
+            if (item == null || item.kind != ShopItemKind.Healing || item.points <= 0 ||
+                currentHealth >= maxHealth || !Progress.TryConsume(item))
+                return false;
+
+            healedHealth = Mathf.Min(maxHealth, currentHealth + item.points);
             return true;
         }
 
         public bool TryActivateBoost(ShopItem item)
         {
-            if (item.durationSeconds <= 0 || item.multiplierBonus <= 0)
+            if (item == null || item.durationSeconds <= 0 || item.multiplierBonus <= 0)
                 return false;
             switch (item.kind)
             {
@@ -44,5 +56,7 @@ namespace OceanEscape
                     return false;
             }
         }
+
+        public bool TrySpendExtraLife() => Progress.TrySpendExtraLife();
     }
 }
