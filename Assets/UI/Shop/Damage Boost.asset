@@ -14,7 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.ShopItem
   displayName: Damage Boost
   kind: 3
+  icon: {fileID: 21300000, guid: 1c13d1052817fe84e962233065bdd056, type: 3}
   price: 12
   points: 0
   multiplierBonus: 0.3
   durationSeconds: 20
+  baseAttackDamage: 30
+  attackRange: 1.35
+  attackCooldown: 0.38
+  weaponGrip: {x: 0.28, y: 0.3}
+  heldSize: 0.75
+  damageAbsorption: 0
+  consumableShield: 1

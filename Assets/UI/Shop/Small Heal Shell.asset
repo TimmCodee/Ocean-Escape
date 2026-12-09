@@ -14,7 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.ShopItem
   displayName: Small Heal Shell
   kind: 2
+  icon: {fileID: 21300000, guid: f37e82542acb6d74ea976c0f34a5e93e, type: 3}
   price: 8
   points: 20
   multiplierBonus: 0
   durationSeconds: 0
+  baseAttackDamage: 30
+  attackRange: 1.35
+  attackCooldown: 0.38
+  weaponGrip: {x: 0.28, y: 0.3}
+  heldSize: 0.75
+  damageAbsorption: 0
+  consumableShield: 1

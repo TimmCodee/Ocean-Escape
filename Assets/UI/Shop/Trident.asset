@@ -14,7 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.ShopItem
   displayName: Trident
   kind: 0
+  icon: {fileID: 21300000, guid: 25f5e58a40ae36b4e89d94a1f95902c5, type: 3}
   price: 35
   points: 9
   multiplierBonus: 0
   durationSeconds: 0
+  baseAttackDamage: 45
+  attackRange: 2.38
+  attackCooldown: 0.57
+  weaponGrip: {x: 0.34, y: 0.35}
+  heldSize: 1.15
+  damageAbsorption: 0
+  consumableShield: 1
