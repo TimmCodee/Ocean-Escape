@@ -5152,6 +5152,7 @@ MonoBehaviour:
   loadout: {fileID: 303647257}
   effects: {fileID: 303647260}
   arenaCamera: {fileID: 1836729929}
+  victoryCinematic: {fileID: 1445803884}
   playerHealth: 100
   baseBossHealth: 1000
   introductionSeconds: 2.4
@@ -19122,6 +19123,72 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1442282690}
   m_CullTransparentMesh: 1
+--- !u!1 &1445803883
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1445803885}
+  - component: {fileID: 1445803884}
+  m_Layer: 0
+  m_Name: Victory Cinematic Controller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1445803884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445803883}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b527483a04621164cb0259b65194b0ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.VictoryCinematicController
+  arenaCamera: {fileID: 1836729929}
+  combatCanvas: {fileID: 243658125}
+  collapseSeconds: 3
+  awakeningSeconds: 3
+  transformationSeconds: 4
+  diveSeconds: 3
+  underwaterSeconds: 6
+  epilogueSeconds: 4
+  skipHoldSeconds: 0.9
+  mermaidArt: {fileID: 2800000, guid: a01cb976135da0d4587a0dccd90b0e67, type: 3}
+  coveArt: {fileID: 2800000, guid: 586fd0ac94711e94e9c6bc7b8d285800, type: 3}
+  reefArt: {fileID: 2800000, guid: 1aaf2473b4befdd45afd971eaa41322b, type: 3}
+  fishArt: {fileID: 2800000, guid: 0c2581b74cb65994c985f0acd71d3fef, type: 3}
+  coralArt: {fileID: 2800000, guid: 5195e602fd3447143a534de506f333ec, type: 3}
+  shellArt: {fileID: 2800000, guid: 923082dc305eed34892ef13d76dc2a64, type: 3}
+  sparkArt: {fileID: 2800000, guid: 3c41b785041c2b14e9ba7a8a470b5f84, type: 3}
+  awakeningMusic: {fileID: 8300000, guid: 51e4e07a2f8b2144ab941e49cb828294, type: 3}
+  endingMusic: {fileID: 8300000, guid: fe00966ed58b52f47a859d30a0f0031e, type: 3}
+  shellChime: {fileID: 8300000, guid: 2f4dee468641a924bbce3371e6216def, type: 3}
+  transformationChime: {fileID: 8300000, guid: 27fd01e8d5bbb7542bc12097aa655398, type: 3}
+  splashSound: {fileID: 8300000, guid: e41019635db16a44f9871b34a46e01c1, type: 3}
+  underwaterAmbience: {fileID: 8300000, guid: 0025f82465cf5d14d8444b895a170e54, type: 3}
+--- !u!4 &1445803885
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1445803883}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1447325501
 GameObject:
   m_ObjectHideFlags: 0
@@ -27274,9 +27341,9 @@ MonoBehaviour:
   hitHeight: 1.1
   swingWindup: 0.085
   swingDuration: 0.25
-  fallbackDamage: 21
+  fallbackDamage: 20
   fallbackRange: 1.1
-  fallbackCooldown: 0.37
+  fallbackCooldown: 0.33
 --- !u!4 &2122217468
 Transform:
   m_ObjectHideFlags: 0
@@ -27747,3 +27814,4 @@ SceneRoots:
   - {fileID: 1174006162}
   - {fileID: 927707363}
   - {fileID: 894894371}
+  - {fileID: 1445803885}

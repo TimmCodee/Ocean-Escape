@@ -102,9 +102,15 @@ namespace OceanEscape
 
         public static void EndBossFight() => EndChase();
 
+        internal static void PlayEnding(AudioClip clip)
+        {
+            if (instance != null)
+                instance.Request(clip);
+        }
+
         private static AudioClip Next(AudioClip[] clips, ref int index)
         {
-            if (clips == null)
+            if (clips == null || clips.Length == 0)
                 return null;
 
             for (int attempt = 0; attempt < clips.Length; attempt++)

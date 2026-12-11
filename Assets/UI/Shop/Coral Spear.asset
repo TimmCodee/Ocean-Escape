@@ -19,9 +19,9 @@ MonoBehaviour:
   points: 5
   multiplierBonus: 0
   durationSeconds: 0
-  baseAttackDamage: 38
-  attackRange: 2.12
-  attackCooldown: 0.48
+  baseAttackDamage: 95
+  attackRange: 2.18
+  attackCooldown: 0.42
   weaponGrip: {x: 0.35, y: 0.37}
   heldSize: 1.05
   damageAbsorption: 0

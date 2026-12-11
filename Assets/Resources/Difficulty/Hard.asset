@@ -18,7 +18,7 @@ MonoBehaviour:
   crabAccelerationMultiplier: 1.25
   initialChaseDistanceMultiplier: 0.8
   playerLives: 2
-  bossHealthMultiplier: 1.5
+  bossHealthMultiplier: 1.3
   enemyDamageMultiplier: 1.25
   enemyAttackFrequencyMultiplier: 1.25
   requiredShellPercentage: 75
