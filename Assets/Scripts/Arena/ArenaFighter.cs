@@ -25,9 +25,9 @@ namespace OceanEscape
         [SerializeField, Min(0.1f)] private float hitHeight = 1.1f;
         [SerializeField, Min(0.03f)] private float swingWindup = 0.085f;
         [SerializeField, Min(0.05f)] private float swingDuration = 0.25f;
-        [SerializeField, Min(1)] private int fallbackDamage = 21;
+        [SerializeField, Min(1)] private int fallbackDamage = 20;
         [SerializeField, Min(0.1f)] private float fallbackRange = 1.1f;
-        [SerializeField, Min(0.1f)] private float fallbackCooldown = 0.37f;
+        [SerializeField, Min(0.1f)] private float fallbackCooldown = 0.33f;
 
         private readonly ContactPoint2D[] contacts = new ContactPoint2D[8];
         private readonly List<RaycastResult> uiHits = new();
@@ -51,6 +51,8 @@ namespace OceanEscape
 
         public ArenaHealth Health => health;
         public BoxCollider2D Hurtbox => hurtbox;
+        internal SpriteRenderer CinematicRunner => runner;
+        internal SpriteRenderer CinematicWeapon => weapon;
 
         private void Awake()
         {

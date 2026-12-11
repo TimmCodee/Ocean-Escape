@@ -15,9 +15,15 @@ namespace OceanEscape
 
         private readonly Dictionary<ShopItem, int> inventory = new();
         private readonly ShopItem[] slots = new ShopItem[SlotCount];
+        private readonly List<ShopItem> purchasedEquipment = new();
+        private double runStarted = Time.realtimeSinceStartupAsDouble;
 
         public IEnumerable<KeyValuePair<ShopItem, int>> Inventory => inventory;
         public int Shells { get; private set; }
+        public int ShellsCollected { get; private set; }
+        public int ShellsSpent { get; private set; }
+        public double ElapsedSeconds => Time.realtimeSinceStartupAsDouble - runStarted;
+        public IReadOnlyList<ShopItem> PurchasedEquipment => purchasedEquipment;
         public ShopItem Weapon { get; private set; }
         public ShopItem Armor { get; private set; }
         public int ExtraLives { get; private set; }
@@ -44,7 +50,12 @@ namespace OceanEscape
 
         public ShopItem ItemAt(int index) => index >= 0 && index < slots.Length ? slots[index] : null;
         public int Count(ShopItem item) => item != null && inventory.TryGetValue(item, out var count) ? count : 0;
-        public void AddShells(int amount) => Shells += Mathf.Max(0, amount);
+        public void AddShells(int amount)
+        {
+            int collected = Mathf.Max(0, amount);
+            Shells += collected;
+            ShellsCollected += collected;
+        }
 
         public PurchaseResult TryPurchase(ShopItem item)
         {
@@ -59,6 +70,7 @@ namespace OceanEscape
             if (item.kind == ShopItemKind.ExtraLife)
             {
                 Shells -= price;
+                ShellsSpent += price;
                 ExtraLives += item.points;
                 InventoryChanged?.Invoke();
                 return PurchaseResult.Purchased;
@@ -69,10 +81,14 @@ namespace OceanEscape
                 return PurchaseResult.InventoryFull;
 
             Shells -= price;
+            ShellsSpent += price;
             slots[slot] = item;
             inventory[item] = Count(item) + 1;
             if (item.IsEquipment)
+            {
+                purchasedEquipment.Add(item);
                 Equip(item);
+            }
             else
                 InventoryChanged?.Invoke();
             return PurchaseResult.Purchased;
@@ -148,6 +164,9 @@ namespace OceanEscape
             var copy = new PlayerProgression
             {
                 Shells = Shells,
+                ShellsCollected = ShellsCollected,
+                ShellsSpent = ShellsSpent,
+                runStarted = runStarted,
                 Weapon = Weapon,
                 Armor = Armor,
                 ExtraLives = ExtraLives,
@@ -155,6 +174,7 @@ namespace OceanEscape
                 SelectedSlot = SelectedSlot
             };
             Array.Copy(slots, copy.slots, SlotCount);
+            copy.purchasedEquipment.AddRange(purchasedEquipment);
             foreach (var entry in inventory)
                 copy.inventory.Add(entry.Key, entry.Value);
             return copy;

@@ -69,6 +69,8 @@ namespace OceanEscape
         public bool Enraged { get; private set; }
         public int Health { get; private set; }
         public int MaxHealth { get; private set; }
+        internal Transform CinematicVisual => visual;
+        internal SpriteRenderer CinematicSprite => crab;
 
         public void Initialize(int health)
         {

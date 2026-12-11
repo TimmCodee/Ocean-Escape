@@ -22,7 +22,7 @@ namespace OceanEscape
         [SerializeField] private Text selectedItem;
         private PlayerProgression progress;
 
-        private void Start()
+        private void Awake()
         {
             progress = fight.Loadout.Progress;
             progress.InventoryChanged += Refresh;
@@ -32,13 +32,18 @@ namespace OceanEscape
                 buttons[i].onClick.AddListener(() => Select(index));
             }
             Refresh();
+            fight.CombatActiveChanged += SetCombatVisible;
+            SetCombatVisible(fight.Active);
         }
 
         private void OnDestroy()
         {
+            fight.CombatActiveChanged -= SetCombatVisible;
             if (progress != null)
                 progress.InventoryChanged -= Refresh;
         }
+
+        private void SetCombatVisible(bool visible) => gameObject.SetActive(visible);
 
         private void Update()
         {
@@ -56,7 +61,7 @@ namespace OceanEscape
 
         private void Select(int slot)
         {
-            if (fight.State is ArenaFight.Phase.Victory or ArenaFight.Phase.Defeat)
+            if (!fight.Active)
                 return;
             ShopItem weapon = progress.Weapon;
             ShopItem selected = progress.SelectSlot(slot);

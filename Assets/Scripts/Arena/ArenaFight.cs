@@ -13,6 +13,7 @@ namespace OceanEscape
         [SerializeField] private ArenaLoadout loadout;
         [SerializeField] private ArenaEffects effects;
         [SerializeField] private Camera arenaCamera;
+        [SerializeField] private VictoryCinematicController victoryCinematic;
         [SerializeField, Min(1)] private int playerHealth = 100;
         [SerializeField, Min(1)] private int baseBossHealth = 1000;
         [SerializeField, Min(0.1f)] private float introductionSeconds = 2.4f;
@@ -22,6 +23,10 @@ namespace OceanEscape
         private PlayerProgression snapshot;
         private float fightStarts;
         private float initialCameraSize;
+        private double combatStarted;
+        public double CombatSeconds { get; private set; }
+        public int DamageDealt { get; private set; }
+        public event System.Action<bool> CombatActiveChanged;
         public Phase State { get; private set; }
         public bool Active => State == Phase.Fighting;
         public float FinishedAt { get; private set; }
@@ -48,13 +53,15 @@ namespace OceanEscape
 
         private void Update()
         {
-            if (arenaCamera != null)
+            if (arenaCamera != null && State != Phase.Victory)
                 arenaCamera.orthographicSize = Mathf.Max(initialCameraSize, initialCameraSize * (16f / 9f) / arenaCamera.aspect);
 
             if (State == Phase.Introduction && Time.time >= fightStarts)
             {
                 State = Phase.Fighting;
+                combatStarted = Time.realtimeSinceStartupAsDouble;
                 Soundtrack.BeginBossFight();
+                CombatActiveChanged?.Invoke(true);
             }
         }
 
@@ -73,6 +80,7 @@ namespace OceanEscape
                 return false;
 
             int dealt = boss.TakeDamage(damage, source);
+            DamageDealt += dealt;
             effects.Number(boss.Hurtbox.bounds.center, dealt.ToString(), new Color(1f, 0.87f, 0.43f));
             effects.Play(ArenaEffects.Cue.Hit);
             effects.Burst(boss.Hurtbox.ClosestPoint(source), new Color(1f, 0.83f, 0.45f));
@@ -117,7 +125,7 @@ namespace OceanEscape
 
         public void Activate(ShopItem item)
         {
-            if (State is Phase.Victory or Phase.Defeat || item == null)
+            if (!Active || item == null)
                 return;
 
             int before = player.Health.Current;
@@ -157,13 +165,22 @@ namespace OceanEscape
 
         private void Finish(Phase result)
         {
+            if (!Active)
+                return;
             State = result;
+            CombatSeconds = Time.realtimeSinceStartupAsDouble - combatStarted;
+            CombatActiveChanged?.Invoke(false);
             if (result == Phase.Victory)
                 loadout.Progress.MarkArenaCleared();
             FinishedAt = Time.time;
             boss.EndFight(result == Phase.Victory);
             player.EndFight();
             Soundtrack.EndBossFight();
+            if (result == Phase.Victory && victoryCinematic != null)
+            {
+                victoryCinematic.Begin(this);
+                return;
+            }
             effects.Play(result == Phase.Victory ? ArenaEffects.Cue.Victory : ArenaEffects.Cue.Defeat);
         }
 
