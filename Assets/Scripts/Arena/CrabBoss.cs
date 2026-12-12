@@ -48,6 +48,9 @@ namespace OceanEscape
         [SerializeField, Min(1)] private float rageSpeed = 1.28f;
         [SerializeField, Range(0.4f, 1f)] private float rageTiming = .82f;
 
+        private readonly System.Collections.Generic.List<SpriteRenderer> strips = new();
+        private int stripCount;
+        private float perch;
         private int facing = -1;
         private int nextPattern;
         private Pattern attack;
@@ -135,6 +138,36 @@ namespace OceanEscape
                 _ => target.reach - .46f
             };
 
+            // Follow a perched player for claws. Charges and waves stay on the sand.
+            if (fight.Sloped)
+            {
+                float targetY = fight.Ground(transform.position.x);
+                if (target.kind is Attack.Claw or Attack.DoubleClaw && fight.PlayerLedge(out var ledge))
+                {
+                    float edge = Mathf.Clamp(fight.Player.transform.position.x - facing * 1.15f,
+                        ledge.min.x + .55f, ledge.max.x - .55f);
+                    if (Mathf.Abs(edge - transform.position.x) > .04f &&
+                        (Mathf.Abs(delta) > distance || transform.position.x < ledge.min.x || transform.position.x > ledge.max.x))
+                    {
+                        float step = speed * fight.Difficulty.BossMovementMultiplier * (Enraged ? rageSpeed : 1f) * Time.deltaTime;
+                        float x = Mathf.MoveTowards(transform.position.x, edge, step);
+                        if (perch > .05f && transform.position.x >= ledge.min.x && transform.position.x <= ledge.max.x)
+                        {
+                            transform.position = new Vector3(x, transform.position.y, 0);
+                            perch = transform.position.y - fight.Ground(x);
+                        }
+                        else Move(x - transform.position.x);
+                        return;
+                    }
+                    targetY = ledge.max.y;
+                }
+                Vector3 p = transform.position;
+                p.y = Mathf.MoveTowards(p.y, targetY, 6f * Time.deltaTime);
+                transform.position = p;
+                perch = p.y - fight.Ground(p.x);
+                if (Mathf.Abs(p.y - targetY) > .01f) return;
+            }
+
             if (Mathf.Abs(delta) <= distance)
             {
                 attack = target;
@@ -158,6 +191,7 @@ namespace OceanEscape
             if (attack.kind is Attack.Claw or Attack.DoubleClaw)
             {
                 Rect area = ClawArea(attackOrigin);
+                if (fight.Sloped) area.y = Surface(area.center.x, area.y);
                 fight.Effects.ClawSwipe(area.center, facing, area.width, attack.kind == Attack.DoubleClaw);
             }
             if (attack.kind is Attack.GroundSlam or Attack.DoubleClaw)
@@ -224,6 +258,8 @@ namespace OceanEscape
         {
             if (attackHit)
                 return;
+            if (fight.Sloped)
+                area.y = Surface(fight.Player.transform.position.x, area.y);
             int push = direction == 0 ? (fight.Player.transform.position.x < area.center.x ? -1 : 1) : direction;
             attackHit = fight.StrikePlayer(area, attack.damage, attackKnockback * push);
         }
@@ -233,6 +269,11 @@ namespace OceanEscape
             Vector3 p = transform.position;
             float requested = p.x + distance;
             p.x = fight.ClampX(requested, boundaryMargin);
+            if (fight.Sloped)
+            {
+                perch = 0;
+                p.y = fight.Ground(p.x);
+            }
             transform.position = p;
             return p.x != requested;
         }
@@ -256,6 +297,9 @@ namespace OceanEscape
         public void EndFight(bool defeated)
         {
             frozen = true;
+            warningA.enabled = warningB.enabled = false;
+            foreach (var strip in strips) strip.enabled = false;
+            rageAura.enabled = false;
             // The victory cinematic can disable Update before the next render.
             if (defeated && animator != null)
             {
@@ -329,6 +373,8 @@ namespace OceanEscape
             rageAura.enabled = Enraged && !frozen;
             if (rageAura.enabled)
                 rageAura.color = new Color(1f, .30f, .12f, .55f + .24f * Mathf.Sin(Time.time * 9f));
+            for (int i = 0; i < stripCount; i++) strips[i].enabled = false;
+            stripCount = 0;
             warningA.enabled = warningB.enabled = false;
             if (preparing || attacking)
                 RenderAttack(preparing);
@@ -363,7 +409,29 @@ namespace OceanEscape
             }
         }
 
-        private static void ShowArea(SpriteRenderer renderer, Rect area, Color color)
+        private float Surface(float x, float y) =>
+            (perch > .05f ? transform.position.y : fight.Ground(x)) + y - fight.FloorY;
+
+        private void ShowArea(SpriteRenderer renderer, Rect area, Color color)
+        {
+            if (!fight.Sloped)
+            {
+                DrawArea(renderer, area, color);
+                return;
+            }
+            int count = Mathf.CeilToInt(area.width / .45f);
+            float width = area.width / count;
+            for (int i = 0; i < count; i++)
+            {
+                if (stripCount == strips.Count)
+                    strips.Add(Instantiate(renderer, renderer.transform.parent));
+                float x = area.x + i * width;
+                DrawArea(strips[stripCount++], new Rect(x, Surface(x + width * .5f, area.y),
+                    width + .004f, area.height), color);
+            }
+        }
+
+        private static void DrawArea(SpriteRenderer renderer, Rect area, Color color)
         {
             renderer.enabled = true;
             renderer.color = color;

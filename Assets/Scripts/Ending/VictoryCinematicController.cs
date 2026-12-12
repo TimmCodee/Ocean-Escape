@@ -44,9 +44,13 @@ namespace OceanEscape
         private static readonly Color Gold = new(1f, .82f, .45f);
         private static readonly Color Aqua = new(.37f, 1f, .87f);
         private static readonly Color Foam = new(.94f, 1f, .97f);
-        private static readonly Vector2 WaterEntry = new(.72f, .27f);
+        private Vector2 WaterEntry => ending != null ? ending.oceanEntry : new Vector2(.72f, .27f);
         private enum Beat { None, Collapse, Awakening, Transformation, Dive, Underwater, Epilogue, Results }
 
+        private LevelRoute.Ending ending;
+        private bool Tropical => ending != null && ending.coastalDive;
+        private RawImage crown, outerRing, ruins;
+        private RawImage[] plants;
         private ArenaFight fight;
         private SpriteRenderer runner;
         private SpriteRenderer weapon;
@@ -77,6 +81,13 @@ namespace OceanEscape
                 return;
 
             fight = encounter;
+            ending = LevelRoute.ForScene(encounter.gameObject.scene.name)?.ending;
+            if (ending != null)
+            {
+                diveSeconds = ending.diveSeconds;
+                underwaterSeconds = ending.swimSeconds;
+
+            }
             var progress = fight.Loadout.Progress;
             string equipment = progress.PurchasedEquipment.Count == 0 ? "None" :
                 string.Join(", ", progress.PurchasedEquipment.Select(item => item.displayName));
@@ -169,7 +180,7 @@ namespace OceanEscape
             float reefFade = Ease(Mathf.InverseLerp(.78f, .99f, dive));
 
             PoseArena(time, collapse, awaken, transform);
-            Colorize(cove, Color.white, coveFade);
+            Colorize(cove, Color.white, Tropical ? 0 : coveFade);
             Colorize(reef, Color.white, reefFade);
             Position(cove, new Vector2(.51f - .04f * dive, .5f));
             Position(reef, new Vector2(.55f - .10f * swim, .51f + .022f * swim));
@@ -178,27 +189,84 @@ namespace OceanEscape
             Vector3 body = runner.transform.position + Vector3.up * .32f;
             Vector2 hero = Project(body);
             Vector2 liftCenter = hero;
-            Vector2 diveStart = Project(runner.transform.position + Vector3.up * .32f);
-            Vector2 divePath = Curve(diveStart, new Vector2(.56f, .86f), new Vector2(.70f, .69f), WaterEntry, dive);
-            if (next >= Beat.Dive)
-                hero = divePath;
+            if (!Tropical && next >= Beat.Dive)
+                hero = Curve(hero, new Vector2(.56f, .86f), new Vector2(.70f, .69f), WaterEntry, dive);
+
+            if (Tropical && next >= Beat.Dive)
+            {
+                hero = CoastalFlight(body, dive);
+                Lagoon(time, dive, swim, reefFade);
+            }
 
             if (next >= Beat.Underwater)
-                hero = Curve(WaterEntry, new Vector2(.68f, .39f), new Vector2(.72f, .54f), new Vector2(.82f, .67f), Ease(swim));
+                hero = Curve(Tropical ? hero : WaterEntry, new Vector2(.68f, .39f), new Vector2(.72f, .54f), new Vector2(.82f, .67f), Ease(swim));
 
             float heroSize = Mathf.Lerp(.29f, .245f, dive) * Mathf.Lerp(1f, .075f, Ease(swim));
             Place(mermaid, hero, ArtSize(mermaidArt, heroSize * 1080f));
             mermaid.rectTransform.localRotation = Quaternion.Euler(0, 0,
                 12f * Mathf.Sin(dive * Mathf.PI) - 48f * Ease(Mathf.InverseLerp(.51f, .9f, dive)) * (1f - Ease(swim * 6f))
                 + (-38f + Mathf.Sin(time * 4f) * 5f) * Ease(swim * 4f));
+            if (Tropical)
+            {
+                float turn = Ease(Mathf.InverseLerp(.55f, .78f, dive));
+                float recover = Ease(Mathf.InverseLerp(.78f, 1, dive));
+                float angle = -33 * Pulse(dive, .24f, .22f) + 13 * Pulse(dive, .52f, .07f)
+                    - 148 * turn + 101 * recover + 6 * Mathf.Sin(time * 3) * reefFade;
+                mermaid.rectTransform.localRotation = Quaternion.Euler(0, 0, angle);
+            }
             mermaid.Pose(time, Mathf.Lerp(.022f, .10f, reefFade), reveal * 1.15f - .13f * (1f - reveal));
             Colorize(mermaid, Color.Lerp(Color.white, Aqua, .38f * swim),
                 Ease(reveal * 2f) * (1f - Ease(Mathf.InverseLerp(.78f, 1f, swim))));
 
+            if (Tropical && next < Beat.Dive) Lagoon(time, 0, 0, 0);
             Magic(time, collapse, awaken, transform, coveFade, liftCenter);
             Ocean(time, dive, reefFade, swim, hero, end);
             Colorize(flash, Foam, Pulse(transform, .78f, .145f) * .67f + Pulse(dive, .79f, .13f) * .23f);
             SetEpilogue(next == Beat.Epilogue ? end : 0f);
+        }
+
+        private Vector2 CoastalFlight(Vector3 start, float dive)
+        {
+            // Fly across the live arena first, then pause over the lip before diving.
+            float glide = Ease(dive / .47f);
+            float leap = Mathf.InverseLerp(.51f, .78f, dive);
+            Vector2 lip = ending.divingRock + Vector2.up * 1.18f;
+            Vector2 world = Vector2.Lerp(start, lip, glide);
+            world.y += Mathf.Sin(glide * Mathf.PI) * 1.75f;
+            if (leap > 0)
+                world = Curve(lip, lip + new Vector2(1.7f, 3.3f),
+                    ending.oceanEntry + new Vector2(-.35f, 3.9f), ending.oceanEntry, leap);
+            float sink = Ease(Mathf.InverseLerp(.78f, 1, dive));
+            world.y -= 1.65f * sink;
+
+            Vector3 from = arenaCamera.transform.position;
+            Vector3 follow = new(world.x + 1.25f, Mathf.Max(2.05f, world.y - .15f), from.z);
+            Vector3 shore = new(ending.oceanEntry.x - 2, ending.oceanEntry.y + 1.6f, from.z);
+            arenaCamera.transform.position = Vector3.Lerp(from,
+                Vector3.Lerp(follow, shore, Ease(leap)), Ease(dive / .34f));
+            arenaCamera.orthographicSize = Mathf.Lerp(arenaCamera.orthographicSize, 4.65f, Ease(dive / .49f));
+            return Project(world);
+        }
+
+        private void Lagoon(float time, float dive, float swim, float visibility)
+        {
+            Position(ruins, new Vector2(.59f - .19f * swim, .54f - .028f * swim));
+            Colorize(ruins, new Color(.83f, 1, .95f), .46f * visibility);
+            float spray = Mathf.InverseLerp(.76f, .99f, dive);
+            var entry = Project(ending.oceanEntry);
+            float spread = Ease(spray * 2.4f);
+            Place(crown, entry + Vector2.up * (.085f * spread), new Vector2(560, 284) * spread);
+            Colorize(crown, Foam, Mathf.Sin(Mathf.PI * spray));
+            Place(outerRing, entry, new Vector2(740, 112) * Ease(spray));
+            Colorize(outerRing, Aqua, Mathf.Sin(Mathf.PI * spray));
+            for (int i = 0; i < plants.Length; i++)
+            {
+                float depth = i % 2 == 0 ? 1f : .63f;
+                Place(plants[i], new Vector2(i * .158f - swim * depth * .32f, .02f),
+                    new Vector2(275, 440 + 180 * Noise(i)) * depth);
+                plants[i].rectTransform.localRotation = Quaternion.Euler(0, 0, 8 * Mathf.Sin(time * 1.9f + i));
+                Colorize(plants[i], Color.Lerp(Aqua, Color.white, depth), visibility);
+            }
         }
 
         private void Enter(Beat next)
@@ -258,8 +326,8 @@ namespace OceanEscape
         private void Magic(float time, float collapse, float awaken, float transform, float coveFade, Vector2 hero)
         {
             float magic = Ease(awaken * 2f) * (1f - coveFade);
-            Vector2 landing = Project(new Vector3(crabStart.x + direction * .7f, fight.FloorY, 0));
-            Vector2 ground = Project(new Vector3(runnerStart.x, fight.FloorY, 0));
+            Vector2 landing = Project(new Vector3(crabStart.x + direction * .7f, fight.Ground(crabStart.x), 0));
+            Vector2 ground = Project(new Vector3(runnerStart.x, fight.Ground(runnerStart.x), 0));
             Place(glow, hero, new Vector2(620, 550) * (1f + .25f * transform));
             Colorize(glow, Color.Lerp(Aqua, Gold, transform), .54f * magic);
             Place(circle, ground, new Vector2(400, 90) * Mathf.Lerp(.64f, 1f, awaken));
@@ -290,7 +358,7 @@ namespace OceanEscape
                 float angle = i * 2.4f + flight * 3f;
                 Vector2 orbit = new(Mathf.Cos(angle) * .14f * flight, (flight - .4f) * .35f + .04f * Mathf.Sin(angle));
                 Place(motes[i], hero + orbit, Vector2.one * (8 + 30 * Noise(i + 4)));
-                Colorize(motes[i], i % 3 == 0 ? Gold : i % 3 == 1 ? Aqua : Foam,
+                Colorize(motes[i], i % 3 == 0 ? Gold : i % 3 == 1 ? Aqua : Tropical ? new Color(.15f,1,.52f) : Foam,
                     magic * Mathf.Sin(flight * Mathf.PI));
             }
         }
@@ -303,7 +371,7 @@ namespace OceanEscape
                 Play(splashSound, .72f);
             }
             float splash = Mathf.InverseLerp(.75f, 1f, dive);
-            Vector2 surface = WaterEntry + Vector2.up * .065f;
+            Vector2 surface = Tropical ? Project(ending.oceanEntry) : WaterEntry + Vector2.up * .065f;
             Place(ripple, surface, new Vector2(280, 100) * Mathf.Lerp(.18f, 1.6f, splash));
             Colorize(ripple, Foam, Mathf.Sin(splash * Mathf.PI));
             for (int i = 0; i < bubbles.Length; i++)
@@ -319,7 +387,7 @@ namespace OceanEscape
             {
                 Place(rays[i], new Vector2(.20f + i * .24f - .12f * swim, .72f), new Vector2(230, 1290));
                 rays[i].rectTransform.localRotation = Quaternion.Euler(0, 0, -18f + i * 4f + Mathf.Sin(time * .65f + i) * 4f);
-                Colorize(rays[i], Aqua, reefFade * (.11f + Mathf.Sin(time + i) * .04f));
+                Colorize(rays[i], Tropical ? Foam : Aqua, reefFade * ((Tropical ? .22f : .11f) + Mathf.Sin(time + i) * .04f));
             }
             for (int i = 0; i < fish.Length; i++)
             {
@@ -358,6 +426,12 @@ namespace OceanEscape
             Colorize(reef, Color.white, 1f);
             Colorize(flash, Foam, 0f);
             Colorize(wash, Ink, .55f);
+            if (Tropical)
+            {
+                Lagoon(elapsed, 1, 1, 1);
+                Colorize(ripple, Foam, 0);
+                foreach (var bubble in bubbles) Colorize(bubble, Foam, 0);
+            }
             ambience.Stop();
             Soundtrack.PlayEnding(endingMusic);
             epilogue.gameObject.SetActive(false);
@@ -396,7 +470,14 @@ namespace OceanEscape
             ringArt = FieldTexture("Halo rim", 1);
             rayArt = FieldTexture("Soft sunlight shaft", 2);
             cove = MakeArt("Shoreline", coveArt);
-            reef = MakeArt("Underwater reef", reefArt);
+            reef = MakeArt("Underwater reef", ending?.reef ? ending.reef : reefArt);
+            if (Tropical)
+            {
+                ruins = MakeArt("Submerged ruins", reefArt);
+                ruins.rectTransform.anchorMin = new Vector2(-.21f, -.14f);
+                ruins.rectTransform.anchorMax = new Vector2(1.21f, 1.14f);
+                ruins.rectTransform.sizeDelta = Vector2.zero;
+            }
             foreach (var backdrop in new[] { cove, reef })
             {
                 backdrop.rectTransform.anchorMin = new Vector2(-.18f, -.13f);
@@ -416,14 +497,20 @@ namespace OceanEscape
             coral = MakePool("Foreground coral", coralArt, 4);
             bubbles = MakePool("Bubbles and spray", ringArt, 32);
             ripple = MakeArt("Surface ripple", ringArt);
+            if (Tropical)
+            {
+                plants = MakePool("Lagoon kelp", ending.kelp, 10);
+                crown = MakeArt("Breaking spray", ending.splash);
+                outerRing = MakeArt("Outer ripple", ringArt);
+            }
             flash = Full("Transformation flash", stage);
 
             epilogue = Panel("Epilogue", stage);
             var shade = Full("Epilogue shade", (RectTransform)epilogue.transform);
             shade.color = new Color(Ink.r, Ink.g, Ink.b, .64f);
-            quote = Label(epilogue.transform, "The ocean was never her enemy.\nIt was always her home.", .63f, 48, Foam, FontStyle.Italic, 130);
+            quote = Label(epilogue.transform, Tropical ? "Beyond the palms, the reef was waiting." : "The ocean was never her enemy.\nIt was always her home.", .63f, 48, Foam, FontStyle.Italic, 130);
             endingTitle = Label(epilogue.transform, "OCEAN ESCAPE", .43f, 67, Foam, FontStyle.Bold);
-            endingSubtitle = Label(epilogue.transform, "Adventure Complete", .33f, 27, Gold, FontStyle.Bold);
+            endingSubtitle = Label(epilogue.transform, ending?.title ?? "Adventure Complete", .33f, 27, Gold, FontStyle.Bold);
 
             skipHint = Label(stage, "HOLD ESC TO SKIP", .043f, 17, Foam, FontStyle.Bold, 24);
             skipTrack = MakeArt("Skip hold track", Texture2D.whiteTexture);
@@ -443,11 +530,11 @@ namespace OceanEscape
             var rule = Element<RawImage>("Gold rule", cardRect);
             Place(rule, new Vector2(.5f, .91f), new Vector2(74, 3));
             rule.color = Gold;
-            Label(cardRect, "R E T U R N   T O   T H E   O C E A N", .835f, 23, Aqua, FontStyle.Bold);
+            Label(cardRect, Tropical ? "J A D E   L A G O O N" : "R E T U R N   T O   T H E   O C E A N", .835f, 23, Aqua, FontStyle.Bold);
             Label(cardRect, "OCEAN ESCAPE", .71f, 72, Foam, FontStyle.Bold, 87);
-            Label(cardRect, "Adventure Complete", .60f, 30, Gold, FontStyle.Bold);
+            Label(cardRect, ending?.title ?? "Adventure Complete", .60f, 30, Gold, FontStyle.Bold);
             Label(cardRect, stats, .402f, 25, Foam, FontStyle.Normal, 235).lineSpacing = 1.28f;
-            ActionButton(cardRect, "Play Again", .26f, true, () => SceneManager.LoadScene("Level1"));
+            ActionButton(cardRect, "Play Again", .26f, true, () => SceneManager.LoadScene(LevelRoute.Current.gameplay));
             ActionButton(cardRect, "Main Menu", .50f, false, fight.ReturnToMenu);
             ActionButton(cardRect, "Replay Ending", .74f, false, ReplayFromResults);
         }

@@ -8,7 +8,7 @@ namespace OceanEscape
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class BeachRun : MonoBehaviour
     {
-        private const float MaxRunSpeed = 6.6f;
+        internal const float MaxRunSpeed = 6.6f;
         private const float ShopBrake = 5f;
         private const float CrabBrake = 10f;
         private const float ArrivalHold = 0.45f;
@@ -37,6 +37,20 @@ namespace OceanEscape
         private ContactFilter2D terrainFilter;
         private Vector3 beachScale;
         private RunnerPose pose;
+        [Header("Duck")]
+        [SerializeField, Range(.5f, 1f)] private float crouchSpeed = .9f;
+        [SerializeField, Range(.66f, .84f)] private float crouchHeight = .74f;
+        [SerializeField] private Sprite[] duckFrames;
+        private CapsuleCollider2D capsule;
+        private Vector2 fullSize, fullOffset;
+        private readonly Collider2D[] clearance = new Collider2D[12];
+        private PalmTrail trail;
+        [SerializeField, Range(.02f,.09f)] private float bendTime = .052f;
+        private Sprite bend;
+        private float bendUntil;
+        private bool duckHeld;
+        public bool Crouched { get; private set; }
+        public bool Running => !finished;
         private float move;
         private float jumpBuffer;
         private float coyoteTime;
@@ -59,6 +73,13 @@ namespace OceanEscape
         {
             PlayerProgression.BeginRun();
             body = GetComponent<Rigidbody2D>();
+            bend = Resources.Load<Sprite>("Bend");
+            capsule = GetComponent<CapsuleCollider2D>();
+            fullSize = capsule.size;
+            fullOffset = capsule.offset;
+            trail = GetComponent<PalmTrail>();
+            if (duckFrames == null || duckFrames.Length == 0)
+                duckFrames = Resources.LoadAll<Sprite>("Duck");
             var settings = DifficultyManager.Instance.Current;
             crabSpeedLimit = MaxRunSpeed * settings.CrabSpeedMultiplier;
             crabAcceleration = baseCrabAcceleration * settings.CrabAccelerationMultiplier;
@@ -102,6 +123,8 @@ namespace OceanEscape
             if (finished)
                 return;
 
+            duckHeld = keyboard?.sKey.isPressed == true || keyboard?.leftCtrlKey.isPressed == true ||
+                pad?.dpad.down.isPressed == true || pad?.leftStick.y.ReadValue() < -.6f;
             bool left = keyboard != null && (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed);
             bool right = keyboard != null && (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed);
             move = (right ? 1f : 0f) - (left ? 1f : 0f);
@@ -116,7 +139,8 @@ namespace OceanEscape
                 jumpBuffer = 0.13f;
 
             float x = body.position.x;
-            instruction.text = x < chaseStart.position.x ? "MOVE   A / D  or  arrows     •     JUMP   Space"
+            if (trail != null) trail.Hint(instruction, x, Crouched);
+            else instruction.text = x < chaseStart.position.x ? "MOVE   A / D  or  arrows     •     JUMP   Space"
                 : x < 17f ? "Jump over the driftwood"
                 : x < 25f ? "Follow the shells over the tide pool"
                 : "Reach the checkered flag";
@@ -126,8 +150,16 @@ namespace OceanEscape
 
         private void AnimateRunner(float facing, float framesPerSecond)
         {
-            pose?.Animate(!grounded, Mathf.Abs(body.linearVelocity.x) > .2f, false, false, arrivalTime > 0);
-            if (!grounded)
+            pose?.Animate(!grounded, Mathf.Abs(body.linearVelocity.x) > .2f, false, false, arrivalTime > 0, Crouched);
+            if (Time.time < bendUntil && bend != null && grounded)
+                runner.sprite = bend;
+            else if (Crouched && duckFrames.Length > 0)
+            {
+                if (Mathf.Abs(body.linearVelocity.x) > .2f)
+                    runAnimation += Time.deltaTime * 10;
+                runner.sprite = duckFrames[Mathf.Abs(move) < .1f ? 0 : (int)runAnimation % duckFrames.Length];
+            }
+            else if (!grounded)
                 runner.sprite = runFrames[2];
             else if (Mathf.Abs(body.linearVelocity.x) > 0.2f)
             {
@@ -141,6 +173,26 @@ namespace OceanEscape
                 runner.flipX = facing < 0f;
         }
 
+        private void SetDuck(bool down)
+        {
+            if (down == Crouched) return;
+            if (!down)
+            {
+                // Sweep the cap through only the volume added when standing.
+                float added = fullSize.y - capsule.size.y;
+                Vector2 center = body.position + fullOffset + Vector2.up * ((fullSize.y - added) * .5f - fullSize.x * .5f);
+                int count = Physics2D.OverlapCapsule(center, new Vector2(fullSize.x, fullSize.x + added),
+                    CapsuleDirection2D.Vertical, 0, terrainFilter, clearance);
+                for (int i = 0; i < count; i++)
+                    if (clearance[i].attachedRigidbody != body) return;
+            }
+            Crouched = down;
+            bendUntil = Time.time + bendTime;
+            capsule.size = down ? new Vector2(fullSize.x, crouchHeight) : fullSize;
+            capsule.offset = fullOffset - Vector2.up * ((fullSize.y - capsule.size.y) * .5f);
+            if (down) jumpBuffer = 0;
+        }
+
         private void FixedUpdate()
         {
             if (approachingShop)
@@ -152,6 +204,7 @@ namespace OceanEscape
                 return;
 
             grounded = HasFloorContact();
+            SetDuck(duckHeld && (grounded || Crouched));
             if (body.position.y < -2.35f)
             {
                 EndRun("You landed in the tide pool.");
@@ -165,8 +218,8 @@ namespace OceanEscape
 
             coyoteTime = grounded ? 0.10f : Mathf.Max(0f, coyoteTime - Time.fixedDeltaTime);
             Vector2 velocity = body.linearVelocity;
-            velocity.x = move * MaxRunSpeed;
-            if (jumpBuffer > 0f && coyoteTime > 0f)
+            velocity.x = move * MaxRunSpeed * (Crouched ? crouchSpeed : 1f);
+            if (!Crouched && jumpBuffer > 0f && coyoteTime > 0f)
             {
                 velocity.y = 8.8f;
                 jumpBuffer = 0f;
@@ -206,8 +259,10 @@ namespace OceanEscape
 
         private void MoveCrab(Vector3 position, float framesPerSecond)
         {
-            int hits = Physics2D.Raycast(new Vector2(position.x, 4f), Vector2.down, terrainFilter, terrainHits, 5f);
-            if (hits > 0)
+            int hits = trail != null ? 0 : Physics2D.Raycast(new Vector2(position.x, 4f), Vector2.down, terrainFilter, terrainHits, 5f);
+            if (trail != null)
+                position.y = Mathf.MoveTowards(position.y, trail.Height(position.x) + .48f, 5f * Time.fixedDeltaTime);
+            else if (hits > 0)
                 position.y = Mathf.MoveTowards(position.y, terrainHits[0].point.y + 0.48f, 4f * Time.fixedDeltaTime);
             chaseAnimation += Time.fixedDeltaTime * framesPerSecond;
             crab.sprite = crabFrames[(int)chaseAnimation % crabFrames.Length];
@@ -217,6 +272,12 @@ namespace OceanEscape
         private void BeginShopApproach()
         {
             finished = true;
+            SetDuck(false);
+            if (LevelRoute.Current?.number == 1)
+            {
+                PlayerPrefs.SetInt(MainMenuController.UnlockKey, 1);
+                PlayerPrefs.Save();
+            }
             approachingShop = true;
             jumpBuffer = 0f;
             coyoteTime = 0f;
@@ -261,7 +322,7 @@ namespace OceanEscape
         {
             Vector3 cameraPosition = followCamera.transform.position;
             float targetX = Mathf.Clamp(transform.position.x + 3.8f, 3.5f, finish.position.x - 1f);
-            float targetY = courseCameraHeight;
+            float targetY = courseCameraHeight + (trail != null ? trail.Height(transform.position.x) : 0);
             float targetSize = courseCameraSize;
             float damping = 8f;
             if (approachingShop)
@@ -282,6 +343,7 @@ namespace OceanEscape
 
             float offset = Mathf.Lerp(1.7f, -1.7f, Mathf.InverseLerp(3.5f, finish.position.x - 1f, cameraPosition.x));
             Vector3 beachPosition = beach.transform.position;
+            if (trail != null) beachPosition.y = trail.SkyY + (cameraPosition.y - courseCameraHeight) * .84f;
             beachPosition.x = cameraPosition.x + offset;
             beach.transform.position = beachPosition;
             float coverage = (followCamera.aspect * followCamera.orthographicSize * 2f + 3.4f) / beach.sprite.bounds.size.x;
@@ -295,6 +357,11 @@ namespace OceanEscape
             shells++;
             shellCount.text = $"{shells} / {totalShells}";
             return true;
+        }
+
+        internal void HitGull()
+        {
+            if (!finished && !Crouched) EndRun("A gull clipped you. Hold S or CTRL to duck!");
         }
 
         internal void HitSharpCoral()

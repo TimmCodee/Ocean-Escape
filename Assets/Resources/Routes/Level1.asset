@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae543d3c0fc74e147a52f86fe272f331, type: 3}
+  m_Name: Level1
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.LevelRoute
+  number: 1
+  gameplay: Level1
+  shop: ShellShop
+  arena: BossArena
+  playerSpawn: {x: -9.59, y: 0.815}
+  bossSpawn: {x: 8.15, y: 0}
+  backgroundMusic: {fileID: 0}
+  bossMusic: {fileID: 8300000, guid: 867b58ed183edcd4a997c4dd93c43c8b, type: 3}
+  foliage: {fileID: 0}
+  waterfall: {fileID: 0}
+  ending:
+    coastalDive: 0
+    divingRock: {x: 12.1, y: 2.4}
+    oceanEntry: {x: 0.72, y: 0.27}
+    diveSeconds: 3
+    swimSeconds: 6
+    reef: {fileID: 2800000, guid: 1aaf2473b4befdd45afd971eaa41322b, type: 3}
+    kelp: {fileID: 0}
+    splash: {fileID: 0}
+    title: Adventure Complete

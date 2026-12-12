@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae543d3c0fc74e147a52f86fe272f331, type: 3}
+  m_Name: Level2
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.LevelRoute
+  number: 2
+  gameplay: Level2
+  shop: ShellShop_Level2
+  arena: BossArena_Level2
+  playerSpawn: {x: -9.45, y: 1.45}
+  bossSpawn: {x: 8.35, y: 0.8}
+  backgroundMusic: {fileID: 8300000, guid: 9776f82bd37bc2349823881bc9b3cb00, type: 3}
+  bossMusic: {fileID: 8300000, guid: 867b58ed183edcd4a997c4dd93c43c8b, type: 3}
+  foliage: {fileID: 21300000, guid: a000578f2083b7644a1e65ea872ce557, type: 3}
+  waterfall: {fileID: 21300000, guid: 90240bcdf03e8cb40a64e954bcfa12d9, type: 3}
+  ending:
+    coastalDive: 1
+    divingRock: {x: 12.1, y: 2.4}
+    oceanEntry: {x: 16.5, y: 0.2}
+    diveSeconds: 6.6
+    swimSeconds: 8
+    reef: {fileID: 2800000, guid: ed9e89011037d964e95abae00c27b9c0, type: 3}
+    kelp: {fileID: 2800000, guid: 622e452cbedba7b41a31550e4a771cea, type: 3}
+    splash: {fileID: 2800000, guid: 3f9eef51619f27d4db8d9d2418b04f23, type: 3}
+    title: Palm Trail Complete
