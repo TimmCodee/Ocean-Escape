@@ -36,7 +36,7 @@ namespace OceanEscape
         private Rigidbody2D body;
         private ContactFilter2D terrainFilter;
         private Vector3 beachScale;
-        private Vector3 runnerScale;
+        private RunnerPose pose;
         private float move;
         private float jumpBuffer;
         private float coyoteTime;
@@ -69,7 +69,7 @@ namespace OceanEscape
             terrainFilter.SetLayerMask(Physics2D.DefaultRaycastLayers);
             terrainFilter.useTriggers = false;
             beachScale = beach.transform.localScale;
-            runnerScale = runner.transform.localScale;
+            pose = runner.GetComponent<RunnerPose>();
             courseCameraHeight = followCamera.transform.position.y;
             courseCameraSize = followCamera.orthographicSize;
             shellCount.text = $"0 / {totalShells}";
@@ -81,11 +81,7 @@ namespace OceanEscape
             {
                 AnimateRunner(1f, 14f * Mathf.Abs(body.linearVelocity.x) / MaxRunSpeed);
                 if (grounded && arrivalTime > 0f && shopIdle != null)
-                {
                     runner.sprite = shopIdle;
-                    runner.transform.localScale = new Vector3(runnerScale.x,
-                        runnerScale.y * (1f + 0.012f * Mathf.Sin(arrivalTime * 7f)), runnerScale.z);
-                }
                 return;
             }
 
@@ -130,6 +126,7 @@ namespace OceanEscape
 
         private void AnimateRunner(float facing, float framesPerSecond)
         {
+            pose?.Animate(!grounded, Mathf.Abs(body.linearVelocity.x) > .2f, false, false, arrivalTime > 0);
             if (!grounded)
                 runner.sprite = runFrames[2];
             else if (Mathf.Abs(body.linearVelocity.x) > 0.2f)
@@ -138,7 +135,7 @@ namespace OceanEscape
                 runner.sprite = runFrames[(int)runAnimation % runFrames.Length];
             }
             else
-                runner.sprite = runFrames[0];
+                runner.sprite = shopIdle != null ? shopIdle : runFrames[0];
 
             if (Mathf.Abs(facing) > 0.1f)
                 runner.flipX = facing < 0f;
@@ -311,6 +308,7 @@ namespace OceanEscape
             if (chasing)
                 Soundtrack.EndChase();
             finished = true;
+            pose?.Animate(false, false, true, false, false);
             body.simulated = false;
             instruction.transform.parent.gameObject.SetActive(false);
             resultPanel.SetActive(true);

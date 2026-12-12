@@ -34,6 +34,7 @@ namespace OceanEscape
         private Rigidbody2D body;
         private Vector2 spawn;
         private float movement;
+        private RunnerPose pose;
         private float frame;
         private float flashUntil;
         private float knockback;
@@ -58,6 +59,7 @@ namespace OceanEscape
         {
             body = GetComponent<Rigidbody2D>();
             spawn = body.position;
+            pose = runner.GetComponent<RunnerPose>();
         }
 
         private void Update()
@@ -86,6 +88,8 @@ namespace OceanEscape
 
             runner.flipX = facing < 0;
             bool airborne = Time.time > coyoteUntil;
+            pose?.Animate(airborne && fight.Active, fight.Active && Mathf.Abs(movement) > .1f,
+                Time.time < flashUntil, Time.time < swingUntil, fight.State == ArenaFight.Phase.Victory);
             if (airborne && fight.Active)
                 runner.sprite = runFrames[2];
             else if (fight.Active && Mathf.Abs(movement) > 0.1f)
@@ -187,7 +191,17 @@ namespace OceanEscape
             Vector2 handPoint = actorArt.min + Vector3.Scale(actorArt.size, hand);
             Vector2 grip = heldArt.min + Vector3.Scale(heldArt.size, item.weaponGrip);
             float scale = actorArt.size.y * item.heldSize / Mathf.Max(heldArt.size.x, heldArt.size.y);
-            float angle = swinging ? Mathf.Lerp(72, -67, Mathf.Clamp01(1f - (swingUntil - Time.time) / swingDuration)) : 0;
+            float angle = 0;
+            if (swinging)
+            {
+                float windup = 1 - (hitAt - Time.time) / swingWindup;
+                float follow = (Time.time - hitAt) / Mathf.Max(.001f, swingUntil - hitAt);
+                // Sweep through horizontal on the same tick as ResolveSwing.
+                angle = windup < .5f ? Mathf.SmoothStep(0, 68, windup * 2)
+                    : windup < 1 ? Mathf.Lerp(68, 0, Mathf.Pow(windup * 2 - 1, 2))
+                    : follow < .32f ? -64 * (1 - Mathf.Pow(1 - follow / .32f, 2))
+                    : Mathf.SmoothStep(-64, 0, (follow - .32f) / .68f);
+            }
             Quaternion rotation = Quaternion.Euler(0, 0, angle * facing);
             Vector2 offset = rotation * new Vector2(facing * grip.x * scale, grip.y * scale);
             weapon.transform.localPosition = new Vector2(handPoint.x * facing, handPoint.y) - offset;
@@ -219,8 +233,16 @@ namespace OceanEscape
             swingUntil = 0;
         }
 
+        private void OnDisable()
+        {
+            // The victory cinematic takes ownership of the artwork.
+            if (pose != null) pose.CinematicPosition = true;
+        }
+
         public void EndFight()
         {
+            if (fight.State == ArenaFight.Phase.Victory)
+                pose?.Animate(false, false, false, false, true);
             pendingHit = false;
             swingUntil = 0;
             body.linearVelocity = Vector2.zero;

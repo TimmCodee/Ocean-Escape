@@ -62,6 +62,8 @@ namespace OceanEscape
         private Vector3 restScale;
         private Vector3 attackOrigin;
         private float lastWaveTravel;
+        [SerializeField, Min(.01f)] private float poseBlend = .04f;
+        private string motion;
 
         public BoxCollider2D Hurtbox => hurtbox;
         public State CurrentState { get; private set; }
@@ -240,8 +242,6 @@ namespace OceanEscape
             CurrentState = state;
             entered = Time.time;
             deadline = entered + duration;
-            if (animator != null)
-                animator.SetBool("Moving", state == State.Approach || (state == State.Attack && attack.kind == Attack.Charge));
         }
 
         public int TakeDamage(int amount, Vector2 source)
@@ -256,6 +256,12 @@ namespace OceanEscape
         public void EndFight(bool defeated)
         {
             frozen = true;
+            // The victory cinematic can disable Update before the next render.
+            if (defeated && animator != null)
+            {
+                motion = "Defeat";
+                animator.CrossFadeInFixedTime("Base Layer.Defeat", poseBlend, 0, 0);
+            }
             Enter(defeated ? State.Defeated : State.Idle, defeated ? 1f : 0f);
         }
 
@@ -276,12 +282,49 @@ namespace OceanEscape
                 tint.a = 1f - .74f * phase;
             crab.color = tint;
 
-            float tilt = preparing ? -14f * phase : attacking ? Mathf.Lerp(16f, 1f, phase) : 0f;
-            visual.localRotation = Quaternion.Euler(0, 0, defeated ? -24f * phase : tilt * facing);
-            float squash = defeated ? -0.46f * phase : preparing ? -.10f * phase : attacking ? .12f * (1f - phase) : 0f;
-            float lunge = attacking && attack.kind != Attack.Charge ? facing * .34f * (1f - phase) : 0f;
-            visual.localScale = Vector3.Scale(restScale, new Vector3(1f - squash * .25f, 1f + squash, 1f));
-            visual.localPosition = restPosition + new Vector3(recoil + lunge, squash * 1.25f, 0f);
+            bool hit = Time.time < flashUntil;
+            string next = defeated ? "Defeat" : hit ? "Hit" : preparing ? "Windup" :
+                attacking ? "Attack" : CurrentState == State.Rage ? "Rage" :
+                CurrentState == State.Approach ? "Scuttle" : "Idle";
+            if (animator != null && motion != next)
+            {
+                motion = next;
+                animator.CrossFadeInFixedTime("Base Layer." + next, poseBlend, 0, 0);
+            }
+
+            float stride = Mathf.Sin(Time.time * (Enraged ? 23 : 16));
+            float coil = preparing ? Mathf.SmoothStep(0, 1, phase) : 0;
+            float strike = attacking ? 1 - Mathf.SmoothStep(0, 1, phase) : 0;
+            float rage = CurrentState == State.Rage ? Mathf.Sin(phase * Mathf.PI) : 0;
+            float flinch = Mathf.Clamp01((flashUntil - Time.time) / .13f);
+            float tilt = -12 * coil + 14 * strike - 10 * flinch + rage * stride * 6;
+            float squash = .016f * Mathf.Sin(Time.time * 4) + rage * .14f - flinch * .11f;
+            float rise = 0;
+            if (CurrentState == State.Approach)
+            {
+                tilt += stride * 3;
+                rise = Mathf.Abs(stride) * .065f;
+            }
+            if (attack.kind == Attack.GroundSlam)
+            {
+                rise += coil * .48f;
+                squash += .1f * coil - .18f * strike;
+            }
+            else
+                squash += -.13f * coil + .12f * strike;
+            float lunge = facing * (-.22f * coil + (attack.kind == Attack.Charge ? 0 : .34f * strike));
+            if (defeated)
+            {
+                squash = -.46f * phase;
+                tilt = -24 * phase;
+            }
+
+            float weight = 1 - Mathf.Exp(-Time.deltaTime * (attacking ? 2 : 1) / poseBlend);
+            visual.localRotation = Quaternion.Lerp(visual.localRotation, Quaternion.Euler(0, 0, tilt * facing), weight);
+            var size = Vector3.Scale(restScale, new Vector3(1 - squash * .25f, 1 + squash, 1));
+            visual.localScale = Vector3.Lerp(visual.localScale, size, weight);
+            var offset = new Vector3(recoil + lunge, squash * 1.25f + rise, 0);
+            visual.localPosition = Vector3.Lerp(visual.localPosition, restPosition + offset, weight);
 
             rageAura.enabled = Enraged && !frozen;
             if (rageAura.enabled)
