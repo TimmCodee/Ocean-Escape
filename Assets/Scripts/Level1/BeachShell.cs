@@ -8,12 +8,23 @@ namespace OceanEscape
         private Vector3 artworkStart;
         private float collectedAt = -1f;
 
-        private void Awake() => artworkStart = artwork.localPosition;
+        private readonly System.Collections.Generic.List<(Transform part, Vector3 size)> glints = new();
+
+        private void Awake()
+        {
+            artworkStart = artwork.localPosition;
+            foreach (Transform child in artwork)
+                if (child.name == "Glint")
+                    glints.Add((child, child.localScale));
+        }
 
         private void Update()
         {
             if (collectedAt < 0f)
             {
+                float pulse = Mathf.Pow(Mathf.Max(0, Mathf.Sin(Time.time * 3f + transform.position.x)), 8);
+                foreach (var glint in glints)
+                    glint.part.localScale = glint.size * (.45f + pulse * 1.15f);
                 float bob = Mathf.Sin(Time.time * 4f + transform.position.x) * 0.065f;
                 artwork.localPosition = artworkStart + Vector3.up * bob;
                 return;

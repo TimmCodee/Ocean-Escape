@@ -224,6 +224,7 @@ GameObject:
   m_Component:
   - component: {fileID: 16208536}
   - component: {fileID: 16208537}
+  - component: {fileID: 16208538}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -306,6 +307,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &16208538
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 16208535}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &18297994
 GameObject:
   m_ObjectHideFlags: 0
@@ -1799,6 +1815,7 @@ GameObject:
   m_Component:
   - component: {fileID: 95171942}
   - component: {fileID: 95171943}
+  - component: {fileID: 95171944}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -1881,6 +1898,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &95171944
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 95171941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &96806020
 GameObject:
   m_ObjectHideFlags: 0
@@ -3531,6 +3563,7 @@ GameObject:
   m_Component:
   - component: {fileID: 199908549}
   - component: {fileID: 199908550}
+  - component: {fileID: 199908551}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -3613,6 +3646,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &199908551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 199908548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &211316461
 GameObject:
   m_ObjectHideFlags: 0
@@ -3899,6 +3947,7 @@ GameObject:
   m_Component:
   - component: {fileID: 242750496}
   - component: {fileID: 242750497}
+  - component: {fileID: 242750498}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -3981,6 +4030,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &242750498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 242750495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &243658121
 GameObject:
   m_ObjectHideFlags: 0
@@ -7399,6 +7463,7 @@ GameObject:
   m_Component:
   - component: {fileID: 427938955}
   - component: {fileID: 427938956}
+  - component: {fileID: 427938957}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -7481,6 +7546,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &427938957
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 427938954}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &437890814
 GameObject:
   m_ObjectHideFlags: 0
@@ -8055,6 +8135,7 @@ GameObject:
   m_Component:
   - component: {fileID: 483982930}
   - component: {fileID: 483982931}
+  - component: {fileID: 483982932}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -8137,6 +8218,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &483982932
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 483982929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &502881530
 GameObject:
   m_ObjectHideFlags: 0
@@ -8406,6 +8502,8 @@ GameObject:
   m_Component:
   - component: {fileID: 535382692}
   - component: {fileID: 535382693}
+  - component: {fileID: 535382695}
+  - component: {fileID: 535382694}
   m_Layer: 0
   m_Name: Runner Art
   m_TagString: Untagged
@@ -8489,6 +8587,46 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &535382694
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535382691}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cdfb158a21746cd48a21ff1709105937, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.RunnerPose
+  blend: 0.045
+  launchTime: 0.12
+  landingTime: 0.15
+  stretch: 0
+  lean: 0
+  lift: 0
+--- !u!95 &535382695
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 535382691}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: bd0f9d3e7a09abd4b8ceae176a5f9663, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage:
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &539527158
 GameObject:
   m_ObjectHideFlags: 0
@@ -9036,6 +9174,7 @@ GameObject:
   m_Component:
   - component: {fileID: 572866395}
   - component: {fileID: 572866396}
+  - component: {fileID: 572866397}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -9118,6 +9257,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &572866397
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 572866394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &573413232
 GameObject:
   m_ObjectHideFlags: 0
@@ -10137,6 +10291,7 @@ GameObject:
   m_Component:
   - component: {fileID: 689096964}
   - component: {fileID: 689096965}
+  - component: {fileID: 689096966}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -10219,6 +10374,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &689096966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 689096963}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &698163890
 GameObject:
   m_ObjectHideFlags: 0
@@ -10505,6 +10675,7 @@ GameObject:
   m_Component:
   - component: {fileID: 719615475}
   - component: {fileID: 719615476}
+  - component: {fileID: 719615477}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -10587,6 +10758,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &719615477
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 719615474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &720248169
 GameObject:
   m_ObjectHideFlags: 0
@@ -12182,6 +12368,7 @@ GameObject:
   m_Component:
   - component: {fileID: 862859426}
   - component: {fileID: 862859427}
+  - component: {fileID: 862859428}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -12264,6 +12451,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &862859428
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 862859425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &877314000
 GameObject:
   m_ObjectHideFlags: 0
@@ -14813,6 +15015,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1145204916}
   - component: {fileID: 1145204917}
+  - component: {fileID: 1145204918}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -14895,6 +15098,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1145204918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1145204915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1146618623
 GameObject:
   m_ObjectHideFlags: 0
@@ -15272,6 +15490,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1169405096}
   - component: {fileID: 1169405097}
+  - component: {fileID: 1169405098}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -15354,6 +15573,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1169405098
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1169405095}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1174006161
 GameObject:
   m_ObjectHideFlags: 0
@@ -16644,6 +16878,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1261637917}
   - component: {fileID: 1261637918}
+  - component: {fileID: 1261637919}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -16726,6 +16961,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1261637919
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1261637916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1261990047
 GameObject:
   m_ObjectHideFlags: 0
@@ -17721,6 +17971,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1331542632}
   - component: {fileID: 1331542633}
+  - component: {fileID: 1331542634}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -17803,6 +18054,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1331542634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1331542631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1340531832
 GameObject:
   m_ObjectHideFlags: 0
@@ -18092,6 +18358,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1364865491}
   - component: {fileID: 1364865492}
+  - component: {fileID: 1364865493}
   m_Layer: 0
   m_Name: Distant surf
   m_TagString: Untagged
@@ -18174,6 +18441,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1364865493
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1364865490}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 1
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1370779962
 GameObject:
   m_ObjectHideFlags: 0
@@ -18540,6 +18822,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1403307923}
   - component: {fileID: 1403307924}
+  - component: {fileID: 1403307925}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -18622,6 +18905,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1403307925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1403307922}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1411846934
 GameObject:
   m_ObjectHideFlags: 0
@@ -19475,6 +19773,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1470863337}
   - component: {fileID: 1470863338}
+  - component: {fileID: 1470863339}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -19557,6 +19856,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1470863339
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1470863336}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1471366373
 GameObject:
   m_ObjectHideFlags: 0
@@ -20186,6 +20500,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1525048306}
   - component: {fileID: 1525048307}
+  - component: {fileID: 1525048308}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -20268,6 +20583,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1525048308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1525048305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1529362886
 GameObject:
   m_ObjectHideFlags: 0
@@ -20278,6 +20608,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1529362887}
   - component: {fileID: 1529362888}
+  - component: {fileID: 1529362889}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -20360,6 +20691,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1529362889
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1529362886}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1539211125
 GameObject:
   m_ObjectHideFlags: 0
@@ -20440,6 +20786,7 @@ MonoBehaviour:
   rageThreshold: 0.25
   rageSpeed: 1.28
   rageTiming: 0.82
+  poseBlend: 0.04
 --- !u!61 &1539211127
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -21221,6 +21568,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1604490681}
   - component: {fileID: 1604490682}
+  - component: {fileID: 1604490683}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -21303,6 +21651,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1604490683
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1604490680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1607852740
 GameObject:
   m_ObjectHideFlags: 0
@@ -23359,6 +23722,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1787926298}
   - component: {fileID: 1787926299}
+  - component: {fileID: 1787926300}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -23441,6 +23805,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1787926300
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1787926297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1788177000
 GameObject:
   m_ObjectHideFlags: 0
@@ -24858,6 +25237,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1887424466}
   - component: {fileID: 1887424467}
+  - component: {fileID: 1887424468}
   m_Layer: 0
   m_Name: Palm Frond
   m_TagString: Untagged
@@ -24940,6 +25320,21 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!114 &1887424468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1887424465}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 39d049ff0c2f82740b3eb1015a7c306c, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::OceanEscape.CoastalMotion
+  surf: 0
+  swayDegrees: 2.4
+  waveHeight: 0.038
 --- !u!1 &1900548923
 GameObject:
   m_ObjectHideFlags: 0
