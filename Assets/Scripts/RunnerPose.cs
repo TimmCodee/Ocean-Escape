@@ -25,13 +25,14 @@ namespace OceanEscape
             origin = transform.localPosition;
         }
 
-        public void Animate(bool air, bool running, bool hurt, bool attack, bool victory)
+        public void Animate(bool air, bool running, bool hurt, bool attack, bool victory, bool duck = false)
         {
             if (air != airborne && initialized)
                 transitionUntil = Time.time + (air ? launchTime : landingTime);
             initialized = true;
             airborne = air;
             string next = victory ? "Victory" : hurt ? "Hurt" : attack ? "Attack" :
+                duck ? (running ? "Duck Walk" : "Duck") :
                 Time.time < transitionUntil ? (air ? "Jump Start" : "Land") :
                 air ? "In Air" : running ? "Run" : "Idle";
             if (next == current) return;

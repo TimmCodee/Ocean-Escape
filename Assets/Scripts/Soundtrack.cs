@@ -65,7 +65,10 @@ namespace OceanEscape
         private void OnSceneChanged(Scene previous, Scene current)
         {
             hasScene = true;
-            levelClip = current.name == "Level1" ? Next(catalog.level, ref levelIndex) : null;
+            var route = LevelRoute.ForScene(current.name);
+            levelClip = route != null && current.name != route.arena ? route.backgroundMusic : null;
+            if (route != null && current.name == route.gameplay && levelClip == null)
+                levelClip = Next(catalog.level, ref levelIndex);
             if (current.name == "MainMenu")
                 Request(Next(catalog.menu, ref menuIndex));
             else
@@ -95,7 +98,8 @@ namespace OceanEscape
             if (instance == null)
                 return;
 
-            var clip = Next(instance.catalog.boss, ref instance.bossIndex);
+            var clip = LevelRoute.Current?.bossMusic;
+            if (!clip) clip = Next(instance.catalog.boss, ref instance.bossIndex);
             if (clip != null)
                 instance.Request(clip);
         }

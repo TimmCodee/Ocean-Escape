@@ -34,6 +34,39 @@ namespace OceanEscape
         public int TotalLives => Lives + loadout.Progress.ExtraLives;
         public DifficultySettings Difficulty { get; private set; }
         public float FloorY => floorY;
+        public bool Sloped => slope != null;
+        [SerializeField] private PolygonCollider2D shore;
+        [SerializeField] private BoxCollider2D[] ledges;
+        private Vector2[] slope;
+
+        // The polygon's upper edge runs west to east. The last two points close its base.
+        public float Ground(float x)
+        {
+            if (slope == null) return floorY;
+            for (int i = 1; i < slope.Length - 2; i++)
+            {
+                Vector2 a = slope[i - 1], b = slope[i];
+                if (x <= b.x) return Mathf.Lerp(a.y, b.y, Mathf.InverseLerp(a.x,b.x,x));
+            }
+            return slope[^3].y;
+        }
+
+        public bool PlayerLedge(out Bounds surface)
+        {
+            if (shore)
+                foreach (var ledge in ledges)
+                {
+                    Bounds bounds = ledge.bounds;
+                    if (Mathf.Abs(player.Hurtbox.bounds.min.y - bounds.max.y) < .09f &&
+                        Mathf.Abs(player.transform.position.x - bounds.center.x) < bounds.extents.x + .2f)
+                    {
+                        surface = bounds;
+                        return true;
+                    }
+                }
+            surface = default;
+            return false;
+        }
         public ArenaEffects Effects => effects;
         public ArenaLoadout Loadout => loadout;
         public ArenaFighter Player => player;
@@ -41,6 +74,18 @@ namespace OceanEscape
 
         private void Awake()
         {
+            if (shore)
+            {
+                slope = shore.points;
+                for (int i = 0; i < slope.Length; i++)
+                    slope[i] = shore.transform.TransformPoint(slope[i] + shore.offset);
+            }
+            var route = LevelRoute.ForScene(gameObject.scene.name);
+            if (route != null)
+            {
+                player.GetComponent<Rigidbody2D>().position = route.playerSpawn;
+                boss.transform.position = route.bossSpawn;
+            }
             snapshot = PlayerProgression.Current.Snapshot();
             Difficulty = DifficultyManager.Instance.Current;
             Lives = Difficulty.PlayerLives;

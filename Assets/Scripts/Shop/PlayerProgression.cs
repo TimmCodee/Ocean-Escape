@@ -8,8 +8,8 @@ namespace OceanEscape
 
     public sealed class PlayerProgression
     {
-        public const string ShopScene = "ShellShop";
-        public const string ArenaScene = "BossArena";
+        public static string ShopScene => LevelRoute.Current.shop;
+        public static string ArenaScene => LevelRoute.Current.arena;
         public const int SlotCount = 10;
         public static PlayerProgression Current { get; private set; } = new();
 

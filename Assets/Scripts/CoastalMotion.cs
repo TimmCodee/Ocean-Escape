@@ -9,9 +9,11 @@ namespace OceanEscape
         Quaternion rest;
         Vector3 start;
         float phase;
+        SpriteRenderer art;
 
         void Awake()
         {
+            art = GetComponent<SpriteRenderer>();
             rest = transform.localRotation;
             start = transform.localPosition;
             phase = transform.position.x * .73f + rest.z;
@@ -19,6 +21,7 @@ namespace OceanEscape
 
         void Update()
         {
+            if (art && !art.isVisible) return;
             float t = Time.time;
             float wave = Mathf.Sin(phase + t * 1.65f) + .28f * Mathf.Sin(phase * 2 + t * 3.7f);
             if (surf)

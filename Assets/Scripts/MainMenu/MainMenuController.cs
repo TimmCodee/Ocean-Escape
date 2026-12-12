@@ -21,12 +21,20 @@ namespace OceanEscape
         [SerializeField] private Slider masterVolume;
         [SerializeField] private Toggle mute;
         [SerializeField] private Text volumeLabel;
+        internal const string UnlockKey = "OceanEscape.PalmTrailUnlocked";
+        [SerializeField] private Button palmTrail;
         private string nextScene;
         private bool openedFromLevels;
 
         private void Start()
         {
             ApplySavedAudioSettings();
+            if (palmTrail != null)
+            {
+                palmTrail.interactable = PlayerPrefs.GetInt(UnlockKey) == 1;
+                palmTrail.GetComponentInChildren<Text>(true).text = palmTrail.interactable
+                    ? "Palm Trail" : "Palm Trail\nFinish Beach Run first";
+            }
             if (masterVolume == null)
                 return;
 
@@ -36,7 +44,9 @@ namespace OceanEscape
             Select(playButton);
         }
 
-        public void Play() => OpenDifficulty("Level1");
+        public void PlayPalmTrail() => OpenDifficulty(LevelRoute.Find(2).gameplay);
+
+        public void Play() => OpenDifficulty(LevelRoute.Find(1).gameplay);
 
         public void OpenDifficulty(string sceneName)
         {
